@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Прокуратура города Краснодара | 23.epp.genproc.gov.ru</title>
+<style>
+  :root {
+    --primary: #143d29;
+    --primary-dark: #0d291b;
+    --accent: #c59b43;
+    --bg: #f4f6f5;
+    --text: #1c2420;
+    --muted: #5a6860;
+    --white: #ffffff;
+    --border: #dce3df;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.55; }
+  .top-bar { background: var(--primary-dark); color: #cbd5d0; font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .top-bar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  header { background: var(--primary); color: var(--white); padding: 20px 0; border-bottom: 4px solid var(--accent); }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .emblem { width: 64px; height: 64px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; color: var(--primary-dark); font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.25); flex-shrink: 0; }
+  .brand-text h1 { font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+  .brand-text p { font-size: 13px; color: #d1e0d8; margin-top: 3px; }
+  .hotline { background: rgba(0,0,0,0.22); padding: 10px 16px; border-radius: 6px; border-left: 3px solid var(--accent); text-align: right; }
+  .hotline span { display: block; font-size: 12px; color: #cbd5d0; }
+  .hotline strong { font-size: 16px; color: var(--accent); }
+  nav { background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+  .nav-list { display: flex; list-style: none; overflow-x: auto; }
+  .nav-list button { background: none; border: none; padding: 15px 20px; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: 0.2s; }
+  .nav-list button:hover, .nav-list button.active { color: var(--primary); border-bottom-color: var(--primary); background: #eef4f1; }
+  main { padding: 30px 0 50px; min-height: 65vh; }
+  .tab-content { display: none; animation: fadeIn 0.25s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .hero { background: linear-gradient(135deg, var(--primary) 0%, #1f573b 100%); color: var(--white); padding: 32px; border-radius: 8px; margin-bottom: 25px; border-left: 6px solid var(--accent); }
+  .hero h2 { font-size: 24px; margin-bottom: 10px; }
+  .hero p { color: #e2ece7; max-width: 820px; margin-bottom: 18px; }
+  .btn { display: inline-block; background: var(--accent); color: var(--primary-dark); padding: 11px 22px; border-radius: 5px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; font-size: 14px; transition: 0.2s; }
+  .btn:hover { background: #d6ad54; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 22px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .card h3 { color: var(--primary); font-size: 17px; margin-bottom: 10px; border-bottom: 2px solid #eef4f1; padding-bottom: 8px; }
+  .card p, .card li { font-size: 14px; color: var(--muted); }
+  .card ul { padding-left: 18px; margin-top: 8px; }
+  .card li { margin-bottom: 6px; }
+  .leader-card { display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--primary); }
+  .rank-badge { display: inline-block; background: #eef4f1; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 4px; margin-bottom: 8px; }
+  .vacant { border-top-color: var(--accent); }
+  .vacant .rank-badge { background: #fcf6e8; color: #946e1d; }
+  .form-box { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 28px; max-width: 760px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text); }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #c5d1cb; border-radius: 5px; font-size: 14px; }
+  .form-group textarea { min-height: 110px; resize: vertical; }
+  .alert-success { display: none; background: #e6f4ea; border: 1px solid #34a853; color: #137333; padding: 15px; border-radius: 6px; margin-top: 15px; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: var(--primary); color: var(--white); font-weight: 600; }
+  footer { background: var(--primary-dark); color: #9eb0a7; padding: 24px 0; font-size: 13px; border-top: 3px solid var(--accent); }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container">
+    <span>Официальный интернет-портал органов прокуратуры • 23.epp.genproc.gov.ru</span>
+    <span>г. Краснодар, ул. Советская, д. 39 | E-mail: info@23.epp.genproc.gov.ru</span>
+  </div>
+</div>
+
+<header>
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="emblem">⚖️</div>
+      <div class="brand-text">
+        <h1>Прокуратура города Краснодара</h1>
+        <p>Генеральная прокуратура Российской Федерации • Военная прокуратура гарнизона</p>
+      </div>
+    </div>
+    <div class="hotline">
+      <span>Телефон доверия и дежурный прокурор (24/7)</span>
+      <strong>+7 (861) 268-50-01</strong>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <ul class="nav-list">
+      <li><button class="active" onclick="openTab('home', this)">Главная</button></li>
+      <li><button onclick="openTab('leaders', this)">Руководство</button></li>
+      <li><button onclick="openTab('depts', this)">Структура и отделы</button></li>
+      <li><button onclick="openTab('reception', this)">Интернет-приёмная</button></li>
+      <li><button onclick="openTab('schedule', this)">График приёма</button></li>
+      <li><button onclick="openTab('jobs', this)">Трудоустройство</button></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="container">
+
+  <section id="home" class="tab-content active">
+    <div class="hero">
+      <h2>На страже Конституции, закона и прав граждан</h2>
+      <p>Прокуратура города Краснодара и Военная прокуратура Краснодарского гарнизона осуществляют высший надзор за исполнением федерального законодательства, координацию борьбы с преступностью и поддержание государственного обвинения в судах.</p>
+      <button class="btn" onclick="openTab('reception', document.querySelectorAll('.nav-list button')[3])">Подать обращение в Интернет-приёмную</button>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Прокурорский надзор</h3>
+        <p>Контроль за соблюдением законов органами власти, МВД, СК РФ, ФСИН, ФССП и воинскими частями гарнизона. Внесение представлений, протестов и постановлений.</p>
+      </div>
+      <div class="card">
+        <h3>Противодействие коррупции</h3>
+        <p>Оперативная проверка сообщений о взяточничестве, злоупотреблении полномочиями и хищении бюджетных средств с гарантией конфиденциальности заявителя.</p>
+      </div>
+      <div class="card">
+        <h3>Приём граждан и кадры</h3>
+        <p>Ежедневный приём обращений через электронную приёмную и открытый конкурсный отбор кандидатов на службу без блата и протекции.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="leaders" class="tab-content">
+    <h2 style="margin-bottom: 18px; color: var(--primary);">Руководящий состав органов прокуратуры</h2>
+    <div class="grid-3">
+      <div class="card leader-card">
+        <div>
+          <span class="rank-badge">Действительный государственный советник юстиции</span>
+          <h3>Граф Максим Алексеевич</h3>
+          <p><strong>Генеральный прокурор Российской Федерации</strong></p>
+          <p style="margin-top:8px;">Осуществляет общее руководство системой органов прокуратуры Российской Федерации, издаёт приказы и координирует работу территориальных и военных прокуратур.</p>
+        </div>
+      </div>
+      <div class="card leader-card">
+        <div>
+          <span class="rank-badge">Государственный советник юстиции 1 класса</span>
+          <h3>Граф Виктор Алексеевич</h3>
+          <p><strong>Первый заместитель Генерального прокурора РФ</strong></p>
+          <p style="margin-top:8px;">Курирует вопросы надзора за исполнением федерального законодательства и работу управлений общего надзора.</p>
+        </div>
+      </div>
+      <div class="card leader-card">
+        <div>
+          <span class="rank-badge">Старший советник юстиции</span>
+          <h3>Ширшов М.А.</h3>
+          <p><strong>Заместитель Генерального прокурора РФ</strong></p>
+          <p style="margin-top:8px;">Курирует надзор за уголовно-процессуальной деятельностью МВД и СК, а также работу кадровых подразделений.</p>
+        </div>
+      </div>
+      <div class="card leader-card vacant">
+        <div>
+          <span class="rank-badge">Должность вакантна • Конкурсный отбор</span>
+          <h3>Вакантно</h3>
+          <p><strong>Прокурор города Краснодара</strong></p>
